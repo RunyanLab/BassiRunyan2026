@@ -1,0 +1,50 @@
+Provenance check 2026-11-29 04:03: data/ rebuilt from /sessions/rcw-01lftftcusubtpf7f6wzr4e6/mnt/Bassi et al analysis from Connie
+39 files: 34 identical, 5 equal (not byte-identical), 0 DIFFER or MISSING
+
+identical ed2/d_speed_pm2s_by_session.csv
+identical ed2/e_abs_SI_speed_matched_by_session.csv
+identical ed2/f_abs_PMI_speed_matched_by_session.csv
+identical ed2/g_speed_acceleration_onset_by_session.csv
+identical ed2/ij_running_glm_abs_MI_by_session.csv
+identical ed3/e_photostim_index_neurons.csv
+identical ed4/e_decoding_active_passive_by_session.csv
+identical ed5/k_behaviour_by_session.csv
+identical ed6/d_abs_SI_sig_neurons_by_session.csv
+identical ed6/h_abs_PMI_sig_neurons_by_session.csv
+identical ed6/j_abs_SI_repeat2_by_session.csv
+identical ed6/l_abs_SI_repeat3_by_session.csv
+identical ed6/n_post_stim_photostim_neurons_by_session.csv
+identical ed7/de_irrelevant_FM_sweep_abs_MI_by_session.csv
+identical ed7/g_abs_SI_passive_corridor_by_session.csv
+identical ed8/neurons_engagement.csv
+identical ed9/c_engagement_projection_by_session.csv
+identical ed9/e_projection_trials_celltype_axes.csv
+identical fig1/b_performance_by_session.csv
+equal     fig1/e_heatmaps_dff.mat
+identical fig1/f_peak_fractions_by_session.csv
+equal     fig1/g_decoding_timecourse.mat
+identical fig1/hij_left_neuron_adding_by_session.csv
+identical fig1/hij_right_peak_info_neurons.csv
+equal     fig2/d_sound_traces.mat
+equal     fig2/g_photostim_traces.mat
+identical fig2/i_abs_SI_all_neurons_by_session.csv
+identical fig2/k_abs_PMI_all_neurons_by_session.csv
+identical fig2/mn_post_responses_neurons.csv
+identical fig2/o_corr_by_session.csv
+identical fig3/a_prestim_traces_by_session.csv
+identical fig3/b_prestim_mean_by_session.csv
+equal     fig3/c_engagement_projection.mat
+identical fig3/d_weights_celltypes_neurons.csv
+identical fig3/e_weights_5groups_neurons.csv
+identical fig3/fg_projection_trials.csv
+identical fig3/h_performance_trials.csv
+identical neurons_modulation.csv
+identical sessions.csv
+
+---- extraction output
+(7885, 14) {'PV': 764, 'Pyr': 6760, 'SOM': 361}
+sound sig 2248 photostim sig 446
+fig1 done
+fig2 done
+fig3 done
+ed done

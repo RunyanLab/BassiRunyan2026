@@ -1,0 +1,14 @@
+mutation,change,result,new_failing_checks,suites_that_caught_it
+M01_holm_to_bonferroni,Holm correction replaced by Bonferroni (+bassi/holm.m),caught,9,golden oracle reference unit
+M02_session_means_not_nan_aware,session means no longer ignore NaN (+bassi/session_means.m),caught,27,golden oracle reference unit
+M03_decoding_window_4_bins,Fig 1g decoding window 450 ms -> 360 ms (stats_fig1.m),caught,25,golden oracle reference
+M04_active_passive_swapped_ED,Active - Passive reversed in ED Figs 2/6/7 (stats_ed.m),caught,6,golden oracle reference
+M05_one_data_value_edited,one value in data/ed5 changed by 1e-7,caught,2,data golden
+M06_no_satterthwaite,Satterthwaite df replaced by n - p (+bassi/lme_test.m),caught,14,golden oracle reference unit
+M07_permutation_one_tailed,sign-flip permutation test made one-tailed (+bassi/perm_signflip.m),caught,11,golden reference unit
+M08_fig2_star_from_wrong_panel,Fig 2k stars taken from panel i (figures/fig2.m),caught,1,figures
+M09_session_random_effect_dropped,(1|session) random effect dropped (+bassi/group_lme.m),caught,18,golden oracle reference
+M10_fig2o_extra_exclusion,Fig 2o: sessions with <= 2 neurons excluded (stats_fig2.m),caught,29,golden oracle reference
+M11_fig1_plotted_value_scaled,Fig 1h-j plotted accuracy scaled by 0.99 (figures/fig1.m),caught,1,figures
+M12_ed3_permutation_seed,ED3e permutation seed changed (stats_ed.m),caught,2,golden
+M13_fig3_trial_model_no_session_slope,random slope (0+x|session) dropped from trial models (+bassi/trial_lme.m),caught,17,golden oracle reference

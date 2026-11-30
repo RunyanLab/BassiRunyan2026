@@ -1,0 +1,553 @@
+Regression tests, 2026-11-28 22:23
+536 checks: 528 pass, 2 FAIL, 6 warn, 0 skip (621 s, Octave 8.4.0)
+
+---- FAIL (2)
+[unit] holm: NaN p stays NaN and is not counted (as R p.adjust)
+      holm([0.01 NaN 0.02]) = [0.03 1 0.04], expected [0.02 NaN 0.02]
+[figures] fig2: no text runs off the page
+      "Sound only 25 \pm 10% Photosti" [-0.2 -0.5 1.8 0.9] cm
+
+---- warn (6)
+[data] session IDs written identically in all files
+      sessions.csv writes sessions 9-25 with '\', these files use '/': ed2/ij_running_glm_abs_MI_by_session.csv, fig1/hij_right_peak_info_neurons.csv, fig2/o_corr_by_session.csv (harmless for the statistics, which never join files by session)
+[data] Fig 1f: fractions over the 6 epochs sum to <= 1
+      8 session x cell type sets sum to > 1 (max 1.167): 10|PV, 16|SOM, 19|PV, 1|PV, 20|PV, 22|SOM, 24|PV, 6|SOM. A neuron seems to count in two epochs, or n_neurons is too small. Present in the source table (not introduced by the release).
+[reference] permutation p: 7 published values not recomputed by the release
+      fig. 3|h|slope (delta fraction correct per unit engagement)#0; ed fig. 9|e|sound projection vs pyr engagement axis#0; ed fig. 9|e|sound projection vs som engagement axis#0; ed fig. 9|e|sound projection vs pv engagement axis#0; ed fig. 9|e|photostim projection vs pyr engagement axis#0; ed fig. 9|e|photostim projection vs som engagement axis#0; ed fig. 9|e|photostim projection vs pv engagement axis#0. Release gap: the table's permutation p (0.0014) is the exact sign-flip test of the per-session Fisher z(r); the release computes it only on the 'Mean session r vs 0' row.
+[reference] permutation p: 3 values the published tables leave blank
+      fig. 3|f|mean session r vs 0 (fisher z)#0: 0.142801 vs NaN; fig. 3|g|mean session r vs 0 (fisher z)#0: 0.00388432 vs NaN; fig. 3|h|mean session r vs 0 (fisher z)#0: 0.00139642 vs NaN. For Fig. 3h the same value (sign-flip test of per-session Fisher z) appears in the table on the slope row instead.
+[reference] n: 14 known differences (published table metadata)
+      Published table gives 24 sessions; only 23 sessions have S&P neurons in data/fig3/e_weights_5groups_neurons.csv (estimate and p agree). Table metadata, not the code. | Published table gives n = 24 for this pair; the model has 48 rows (24 sessions x 2 groups), as every other pair row in the tables. Table metadata, not the code. | Published table gives n = 24; the model has 47 rows. Table metadata. | Published table gives n = 24; the model has 48 rows. Table metadata, not the code. | Published table gives n = 24; the model has 48 rows. Table metadata.
+[reference] sessions: 1 known differences (published table metadata)
+      Published table gives 24 sessions; only 23 sessions have S&P neurons in data/fig3/e_weights_5groups_neurons.csv (estimate and p agree). Table metadata, not the code.
+
+---- pass (528)
+[unit] holm: textbook example
+[unit] holm: capped at 1
+[unit] holm: single p unchanged
+[unit] holm: monotone in p
+[unit] holm: q >= p
+[unit] perm_signflip: equals brute force (n = 1)
+[unit] perm_signflip: equals brute force (n = 2)
+[unit] perm_signflip: equals brute force (n = 5)
+[unit] perm_signflip: equals brute force (n = 8)
+[unit] perm_signflip: equals brute force (n = 11)
+[unit] perm_signflip: equals brute force (n = 14)
+[unit] perm_signflip: all positive, n = 5 -> 2/32
+[unit] perm_signflip: zero mean -> 1
+[unit] perm_signflip: NaN dropped
+[unit] perm_signflip: empty -> NaN
+[unit] perm_signflip: invariant to order and global sign
+[unit] mean_sem: NaN-aware mean
+[unit] mean_sem: s.e.m. = std/sqrt(n)
+[unit] mean_sem: n counts finite values
+[unit] mean_sem: dim argument
+[unit] ustable: order of first appearance
+[unit] ustable: numeric
+[unit] zmat: indicator matrix
+[unit] session_means: NaN-aware mean per session x group
+[unit] session_means: labels follow first appearance
+[unit] stars: thresholds
+[unit] read_csv: numeric columns
+[unit] read_csv: quoted text with commas and quotes
+[unit] read_csv: Windows line endings (CRLF) and byte-order mark
+[unit] lme: estimate = grand mean (balanced)
+[unit] lme: SE = sqrt(MSA / N) (balanced)
+[unit] lme: Satterthwaite df = groups - 1 (balanced)
+[unit] lme: variance components = ANOVA estimators
+[unit] lme: two-sided t p value
+[unit] lme: no random effects = OLS (estimate, SE)
+[unit] lme: no random effects -> df = n - p
+[unit] lme_test: {a, b} contrast = a - b
+[data] data unchanged: ed2/d_speed_pm2s_by_session.csv
+[data] data unchanged: ed2/e_abs_SI_speed_matched_by_session.csv
+[data] data unchanged: ed2/f_abs_PMI_speed_matched_by_session.csv
+[data] data unchanged: ed2/g_speed_acceleration_onset_by_session.csv
+[data] data unchanged: ed2/ij_running_glm_abs_MI_by_session.csv
+[data] data unchanged: ed3/e_photostim_index_neurons.csv
+[data] data unchanged: ed4/e_decoding_active_passive_by_session.csv
+[data] data unchanged: ed5/k_behaviour_by_session.csv
+[data] data unchanged: ed6/d_abs_SI_sig_neurons_by_session.csv
+[data] data unchanged: ed6/h_abs_PMI_sig_neurons_by_session.csv
+[data] data unchanged: ed6/j_abs_SI_repeat2_by_session.csv
+[data] data unchanged: ed6/l_abs_SI_repeat3_by_session.csv
+[data] data unchanged: ed6/n_post_stim_photostim_neurons_by_session.csv
+[data] data unchanged: ed7/de_irrelevant_FM_sweep_abs_MI_by_session.csv
+[data] data unchanged: ed7/g_abs_SI_passive_corridor_by_session.csv
+[data] data unchanged: ed8/neurons_engagement.csv
+[data] data unchanged: ed9/c_engagement_projection_by_session.csv
+[data] data unchanged: ed9/e_projection_trials_celltype_axes.csv
+[data] data unchanged: fig1/b_performance_by_session.csv
+[data] data unchanged: fig1/e_heatmaps_dff.mat
+[data] data unchanged: fig1/f_peak_fractions_by_session.csv
+[data] data unchanged: fig1/g_decoding_timecourse.mat
+[data] data unchanged: fig1/hij_left_neuron_adding_by_session.csv
+[data] data unchanged: fig1/hij_right_peak_info_neurons.csv
+[data] data unchanged: fig2/d_sound_traces.mat
+[data] data unchanged: fig2/g_photostim_traces.mat
+[data] data unchanged: fig2/i_abs_SI_all_neurons_by_session.csv
+[data] data unchanged: fig2/k_abs_PMI_all_neurons_by_session.csv
+[data] data unchanged: fig2/mn_post_responses_neurons.csv
+[data] data unchanged: fig2/o_corr_by_session.csv
+[data] data unchanged: fig3/a_prestim_traces_by_session.csv
+[data] data unchanged: fig3/b_prestim_mean_by_session.csv
+[data] data unchanged: fig3/c_engagement_projection.mat
+[data] data unchanged: fig3/d_weights_celltypes_neurons.csv
+[data] data unchanged: fig3/e_weights_5groups_neurons.csv
+[data] data unchanged: fig3/fg_projection_trials.csv
+[data] data unchanged: fig3/h_performance_trials.csv
+[data] data unchanged: neurons_modulation.csv
+[data] data unchanged: sessions.csv
+[data] data: no files beyond the manifest
+[data] sessions: 25 sessions, datasets 1..25
+[data] sessions: unique session IDs
+[data] sessions: 6 mice
+[data] sessions: mouse = session prefix
+[data] mouse = session prefix: ed2/d_speed_pm2s_by_session.csv
+[data] dataset matches sessions.csv: ed2/d_speed_pm2s_by_session.csv
+[data] mouse = session prefix: ed2/e_abs_SI_speed_matched_by_session.csv
+[data] dataset matches sessions.csv: ed2/e_abs_SI_speed_matched_by_session.csv
+[data] mouse = session prefix: ed2/f_abs_PMI_speed_matched_by_session.csv
+[data] dataset matches sessions.csv: ed2/f_abs_PMI_speed_matched_by_session.csv
+[data] mouse = session prefix: ed2/g_speed_acceleration_onset_by_session.csv
+[data] dataset matches sessions.csv: ed2/g_speed_acceleration_onset_by_session.csv
+[data] mouse = session prefix: ed2/ij_running_glm_abs_MI_by_session.csv
+[data] dataset matches sessions.csv: ed2/ij_running_glm_abs_MI_by_session.csv
+[data] mouse = session prefix: ed3/e_photostim_index_neurons.csv
+[data] dataset matches sessions.csv: ed3/e_photostim_index_neurons.csv
+[data] mouse = session prefix: ed4/e_decoding_active_passive_by_session.csv
+[data] dataset matches sessions.csv: ed4/e_decoding_active_passive_by_session.csv
+[data] mouse = session prefix: ed5/k_behaviour_by_session.csv
+[data] dataset matches sessions.csv: ed5/k_behaviour_by_session.csv
+[data] mouse = session prefix: ed6/d_abs_SI_sig_neurons_by_session.csv
+[data] dataset matches sessions.csv: ed6/d_abs_SI_sig_neurons_by_session.csv
+[data] mouse = session prefix: ed6/h_abs_PMI_sig_neurons_by_session.csv
+[data] dataset matches sessions.csv: ed6/h_abs_PMI_sig_neurons_by_session.csv
+[data] mouse = session prefix: ed6/j_abs_SI_repeat2_by_session.csv
+[data] dataset matches sessions.csv: ed6/j_abs_SI_repeat2_by_session.csv
+[data] mouse = session prefix: ed6/l_abs_SI_repeat3_by_session.csv
+[data] dataset matches sessions.csv: ed6/l_abs_SI_repeat3_by_session.csv
+[data] mouse = session prefix: ed6/n_post_stim_photostim_neurons_by_session.csv
+[data] dataset matches sessions.csv: ed6/n_post_stim_photostim_neurons_by_session.csv
+[data] mouse = session prefix: ed7/de_irrelevant_FM_sweep_abs_MI_by_session.csv
+[data] mouse = session prefix: ed7/g_abs_SI_passive_corridor_by_session.csv
+[data] mouse = session prefix: ed8/neurons_engagement.csv
+[data] dataset matches sessions.csv: ed8/neurons_engagement.csv
+[data] mouse = session prefix: ed9/c_engagement_projection_by_session.csv
+[data] dataset matches sessions.csv: ed9/c_engagement_projection_by_session.csv
+[data] mouse = session prefix: ed9/e_projection_trials_celltype_axes.csv
+[data] dataset matches sessions.csv: ed9/e_projection_trials_celltype_axes.csv
+[data] mouse = session prefix: fig1/b_performance_by_session.csv
+[data] dataset matches sessions.csv: fig1/b_performance_by_session.csv
+[data] mouse = session prefix: fig1/hij_left_neuron_adding_by_session.csv
+[data] dataset matches sessions.csv: fig1/hij_left_neuron_adding_by_session.csv
+[data] mouse = session prefix: fig1/hij_right_peak_info_neurons.csv
+[data] dataset matches sessions.csv: fig1/hij_right_peak_info_neurons.csv
+[data] mouse = session prefix: fig2/i_abs_SI_all_neurons_by_session.csv
+[data] dataset matches sessions.csv: fig2/i_abs_SI_all_neurons_by_session.csv
+[data] mouse = session prefix: fig2/k_abs_PMI_all_neurons_by_session.csv
+[data] dataset matches sessions.csv: fig2/k_abs_PMI_all_neurons_by_session.csv
+[data] mouse = session prefix: fig2/o_corr_by_session.csv
+[data] dataset matches sessions.csv: fig2/o_corr_by_session.csv
+[data] mouse = session prefix: fig3/b_prestim_mean_by_session.csv
+[data] dataset matches sessions.csv: fig3/b_prestim_mean_by_session.csv
+[data] mouse = session prefix: fig3/d_weights_celltypes_neurons.csv
+[data] dataset matches sessions.csv: fig3/d_weights_celltypes_neurons.csv
+[data] mouse = session prefix: fig3/e_weights_5groups_neurons.csv
+[data] dataset matches sessions.csv: fig3/e_weights_5groups_neurons.csv
+[data] mouse = session prefix: fig3/fg_projection_trials.csv
+[data] dataset matches sessions.csv: fig3/fg_projection_trials.csv
+[data] mouse = session prefix: fig3/h_performance_trials.csv
+[data] dataset matches sessions.csv: fig3/h_performance_trials.csv
+[data] mouse = session prefix: neurons_modulation.csv
+[data] dataset matches sessions.csv: neurons_modulation.csv
+[data] mouse = session prefix: sessions.csv
+[data] dataset matches sessions.csv: sessions.csv
+[data] delta = active - passive: fig2/i_abs_SI_all_neurons_by_session.csv
+[data] delta = active - passive: fig2/k_abs_PMI_all_neurons_by_session.csv
+[data] delta = active - passive: fig3/b_prestim_mean_by_session.csv
+[data] delta = active - passive: ed2/e_abs_SI_speed_matched_by_session.csv
+[data] delta = active - passive: ed2/f_abs_PMI_speed_matched_by_session.csv
+[data] delta = active - passive: ed6/d_abs_SI_sig_neurons_by_session.csv
+[data] delta = active - passive: ed6/h_abs_PMI_sig_neurons_by_session.csv
+[data] delta = active - passive: ed6/j_abs_SI_repeat2_by_session.csv
+[data] delta = active - passive: ed6/l_abs_SI_repeat3_by_session.csv
+[data] delta = active - passive: ed6/n_post_stim_photostim_neurons_by_session.csv
+[data] delta = active - passive: ed7/de_irrelevant_FM_sweep_abs_MI_by_session.csv
+[data] delta = active - passive: ed7/g_abs_SI_passive_corridor_by_session.csv
+[data] ED2 i/j: true_minus_pred = true - pred
+[data] range: |SI_active| <= 1
+[data] range: |SI_passive| <= 1
+[data] range: |PMI_active| <= 1
+[data] range: |PMI_passive| <= 1
+[data] range: |PMI_spont| <= 1
+[data] range: |photostim_MI_spont| <= 1
+[data] range: significance flags are 0/1 (photostim -1 = not tested)
+[data] range: Fig 1f fractions in [0, 1]
+[data] Fig 1f: fraction x n_neurons is a whole number of neurons
+[data] range: Fig 1h-j decoding accuracy in [0, 1]
+[data] range: Fig 3h correct is 0/1
+[data] range: Fig 1b % correct in [0, 100]
+[data] Fig 1e: Pyr 6760, SOM 361, PV 764 neurons
+[data] Fig 1e heatmaps: one row per neuron (6760 / 361 / 764)
+[data] Fig 1b: 77.4 +/- 1.4 % correct (n = 25)
+[data] Fig 1g: 23 / 23 / 19 decoding sessions
+[data] photostim significance for sessions 1-24 only
+[data] Fig 2i session means = mean |SI| of neurons_modulation.csv
+[data] Fig 2k session means = mean |PMI| of neurons_modulation.csv
+[data] ED3e experimental MI = neurons_modulation PMI_spont
+[data] ED8 weights = Fig 3d weights (same neurons, same order)
+[data] ED8 cell types = Fig 3d cell types
+[data] ED8 cell types = neurons_modulation cell types
+[data] Fig 3e vs ED8 functional groups: only the 10 known S&P / Photostim neurons differ
+[data] ED9e sensory projections = Fig 3f/g projections
+[reference] every recomputed test is in the published tables
+[reference] every published test (except the 22 joint-model rows) is recomputed
+[reference] 253 tests recomputed
+[reference] estimate agrees with the tables (253 tests)
+[reference] se agrees with the tables (253 tests)
+[reference] df agrees with the tables (253 tests)
+[reference] t agrees with the tables (253 tests)
+[reference] p agrees with the tables (253 tests)
+[reference] p_holm agrees with the tables (253 tests)
+[reference] permutation p agrees with the tables
+[reference] n agrees with the tables
+[reference] sessions agrees with the tables
+[reference] mice agrees with the tables
+[reference] family agrees with the tables
+[reference] LME significance (Holm) identical to the tables
+[reference] permutation significance (Holm) identical to the tables
+[oracle] oracle has every release test (same names, same families)
+[oracle] estimate agrees with lme4/lmerTest (max rel. diff 1.3e-03)
+[oracle] se agrees with lme4/lmerTest (max rel. diff 1.4e-04)
+[oracle] t agrees with lme4/lmerTest (max rel. diff 1.4e-03)
+[oracle] df agrees with lme4/lmerTest (max rel. diff 3.3e-02)
+[oracle] p agrees with lme4/lmerTest (max rel. diff 6.5e-02)
+[oracle] p_holm agrees with lme4/lmerTest (max rel. diff 6.5e-02)
+[oracle] significance (Holm) identical to lme4/lmerTest
+[golden] fig1: same tests in the same order (114)
+[golden] fig1: measure text unchanged
+[golden] fig1: model text unchanged
+[golden] fig1: note text unchanged
+[golden] fig1: n unchanged
+[golden] fig1: sessions unchanged
+[golden] fig1: mice unchanged
+[golden] fig1: family unchanged
+[golden] fig1: table unchanged
+[golden] fig1: estimate unchanged
+[golden] fig1: se unchanged
+[golden] fig1: t unchanged
+[golden] fig1: df unchanged
+[golden] fig1: p unchanged
+[golden] fig1: p_holm unchanged
+[golden] fig1: perm_p unchanged
+[golden] fig1: perm_p_holm unchanged
+[golden] fig1: significance labels unchanged
+[golden] fig2: same tests in the same order (21)
+[golden] fig2: measure text unchanged
+[golden] fig2: model text unchanged
+[golden] fig2: note text unchanged
+[golden] fig2: n unchanged
+[golden] fig2: sessions unchanged
+[golden] fig2: mice unchanged
+[golden] fig2: family unchanged
+[golden] fig2: table unchanged
+[golden] fig2: estimate unchanged
+[golden] fig2: se unchanged
+[golden] fig2: t unchanged
+[golden] fig2: df unchanged
+[golden] fig2: p unchanged
+[golden] fig2: p_holm unchanged
+[golden] fig2: perm_p unchanged
+[golden] fig2: perm_p_holm unchanged
+[golden] fig2: significance labels unchanged
+[golden] fig3: same tests in the same order (34)
+[golden] fig3: measure text unchanged
+[golden] fig3: model text unchanged
+[golden] fig3: note text unchanged
+[golden] fig3: n unchanged
+[golden] fig3: sessions unchanged
+[golden] fig3: mice unchanged
+[golden] fig3: family unchanged
+[golden] fig3: table unchanged
+[golden] fig3: estimate unchanged
+[golden] fig3: se unchanged
+[golden] fig3: t unchanged
+[golden] fig3: df unchanged
+[golden] fig3: p unchanged
+[golden] fig3: p_holm unchanged
+[golden] fig3: perm_p unchanged
+[golden] fig3: perm_p_holm unchanged
+[golden] fig3: significance labels unchanged
+[golden] ed: same tests in the same order (84)
+[golden] ed: measure text unchanged
+[golden] ed: model text unchanged
+[golden] ed: note text unchanged
+[golden] ed: n unchanged
+[golden] ed: sessions unchanged
+[golden] ed: mice unchanged
+[golden] ed: family unchanged
+[golden] ed: table unchanged
+[golden] ed: estimate unchanged
+[golden] ed: se unchanged
+[golden] ed: t unchanged
+[golden] ed: df unchanged
+[golden] ed: p unchanged
+[golden] ed: p_holm unchanged
+[golden] ed: perm_p unchanged
+[golden] ed: perm_p_holm unchanged
+[golden] ed: significance labels unchanged
+[figures] fig1: runs without error
+[figures] fig1: no warnings
+[figures] fig1: writes Figure1.png
+[figures] fig1: image is not blank
+[figures] fig1: no text runs off the page
+[figures] fig1: same number of panels as baseline
+[figures] fig1: n_line per panel as baseline
+[figures] fig1: n_patch per panel as baseline
+[figures] fig1: n_image per panel as baseline
+[figures] fig1: plotted values (sum_line_y) as baseline
+[figures] fig1: plotted values (sum_patch_y) as baseline
+[figures] fig1: plotted values (sum_image) as baseline
+[figures] fig1: significance labels as baseline
+[figures] fig2: runs without error
+[figures] fig2: no warnings
+[figures] fig2: writes Figure2.png
+[figures] fig2: image is not blank
+[figures] fig2: same number of panels as baseline
+[figures] fig2: n_line per panel as baseline
+[figures] fig2: n_patch per panel as baseline
+[figures] fig2: n_image per panel as baseline
+[figures] fig2: plotted values (sum_line_y) as baseline
+[figures] fig2: plotted values (sum_patch_y) as baseline
+[figures] fig2: plotted values (sum_image) as baseline
+[figures] fig2: significance labels as baseline
+[figures] fig3: runs without error
+[figures] fig3: no warnings
+[figures] fig3: writes Figure3.png
+[figures] fig3: image is not blank
+[figures] fig3: no text runs off the page
+[figures] fig3: same number of panels as baseline
+[figures] fig3: n_line per panel as baseline
+[figures] fig3: n_patch per panel as baseline
+[figures] fig3: n_image per panel as baseline
+[figures] fig3: plotted values (sum_line_y) as baseline
+[figures] fig3: plotted values (sum_patch_y) as baseline
+[figures] fig3: plotted values (sum_image) as baseline
+[figures] fig3: significance labels as baseline
+[figures] ed2: runs without error
+[figures] ed2: no warnings
+[figures] ed2: writes ExtendedDataFig2.png
+[figures] ed2: image is not blank
+[figures] ed2: no text runs off the page
+[figures] ed2: same number of panels as baseline
+[figures] ed2: n_line per panel as baseline
+[figures] ed2: n_patch per panel as baseline
+[figures] ed2: n_image per panel as baseline
+[figures] ed2: plotted values (sum_line_y) as baseline
+[figures] ed2: plotted values (sum_patch_y) as baseline
+[figures] ed2: plotted values (sum_image) as baseline
+[figures] ed2: significance labels as baseline
+[figures] ed3: runs without error
+[figures] ed3: no warnings
+[figures] ed3: writes ExtendedDataFig3.png
+[figures] ed3: image is not blank
+[figures] ed3: no text runs off the page
+[figures] ed3: same number of panels as baseline
+[figures] ed3: n_line per panel as baseline
+[figures] ed3: n_patch per panel as baseline
+[figures] ed3: n_image per panel as baseline
+[figures] ed3: plotted values (sum_line_y) as baseline
+[figures] ed3: plotted values (sum_patch_y) as baseline
+[figures] ed3: plotted values (sum_image) as baseline
+[figures] ed3: significance labels as baseline
+[figures] ed4: runs without error
+[figures] ed4: no warnings
+[figures] ed4: writes ExtendedDataFig4.png
+[figures] ed4: image is not blank
+[figures] ed4: no text runs off the page
+[figures] ed4: same number of panels as baseline
+[figures] ed4: n_line per panel as baseline
+[figures] ed4: n_patch per panel as baseline
+[figures] ed4: n_image per panel as baseline
+[figures] ed4: plotted values (sum_line_y) as baseline
+[figures] ed4: plotted values (sum_patch_y) as baseline
+[figures] ed4: plotted values (sum_image) as baseline
+[figures] ed4: significance labels as baseline
+[figures] ed5: runs without error
+[figures] ed5: no warnings
+[figures] ed5: writes ExtendedDataFig5.png
+[figures] ed5: image is not blank
+[figures] ed5: no text runs off the page
+[figures] ed5: same number of panels as baseline
+[figures] ed5: n_line per panel as baseline
+[figures] ed5: n_patch per panel as baseline
+[figures] ed5: n_image per panel as baseline
+[figures] ed5: plotted values (sum_line_y) as baseline
+[figures] ed5: plotted values (sum_patch_y) as baseline
+[figures] ed5: plotted values (sum_image) as baseline
+[figures] ed5: significance labels as baseline
+[figures] ed6: runs without error
+[figures] ed6: no warnings
+[figures] ed6: writes ExtendedDataFig6.png
+[figures] ed6: image is not blank
+[figures] ed6: no text runs off the page
+[figures] ed6: same number of panels as baseline
+[figures] ed6: n_line per panel as baseline
+[figures] ed6: n_patch per panel as baseline
+[figures] ed6: n_image per panel as baseline
+[figures] ed6: plotted values (sum_line_y) as baseline
+[figures] ed6: plotted values (sum_patch_y) as baseline
+[figures] ed6: plotted values (sum_image) as baseline
+[figures] ed6: significance labels as baseline
+[figures] ed7: runs without error
+[figures] ed7: no warnings
+[figures] ed7: writes ExtendedDataFig7.png
+[figures] ed7: image is not blank
+[figures] ed7: no text runs off the page
+[figures] ed7: same number of panels as baseline
+[figures] ed7: n_line per panel as baseline
+[figures] ed7: n_patch per panel as baseline
+[figures] ed7: n_image per panel as baseline
+[figures] ed7: plotted values (sum_line_y) as baseline
+[figures] ed7: plotted values (sum_patch_y) as baseline
+[figures] ed7: plotted values (sum_image) as baseline
+[figures] ed7: significance labels as baseline
+[figures] ed8: runs without error
+[figures] ed8: no warnings
+[figures] ed8: writes ExtendedDataFig8.png
+[figures] ed8: image is not blank
+[figures] ed8: no text runs off the page
+[figures] ed8: same number of panels as baseline
+[figures] ed8: n_line per panel as baseline
+[figures] ed8: n_patch per panel as baseline
+[figures] ed8: n_image per panel as baseline
+[figures] ed8: plotted values (sum_line_y) as baseline
+[figures] ed8: plotted values (sum_patch_y) as baseline
+[figures] ed8: plotted values (sum_image) as baseline
+[figures] ed8: significance labels as baseline
+[figures] ed9: runs without error
+[figures] ed9: no warnings
+[figures] ed9: writes ExtendedDataFig9.png
+[figures] ed9: image is not blank
+[figures] ed9: no text runs off the page
+[figures] ed9: same number of panels as baseline
+[figures] ed9: n_line per panel as baseline
+[figures] ed9: n_patch per panel as baseline
+[figures] ed9: n_image per panel as baseline
+[figures] ed9: plotted values (sum_line_y) as baseline
+[figures] ed9: plotted values (sum_patch_y) as baseline
+[figures] ed9: plotted values (sum_image) as baseline
+[figures] ed9: significance labels as baseline
+[hygiene] no absolute or personal paths: +bassi/add_family.m
+[hygiene] does not add folders outside the repository: +bassi/add_family.m
+[hygiene] no absolute or personal paths: +bassi/bluered.m
+[hygiene] does not add folders outside the repository: +bassi/bluered.m
+[hygiene] no absolute or personal paths: +bassi/colorbar_ticks.m
+[hygiene] does not add folders outside the repository: +bassi/colorbar_ticks.m
+[hygiene] no absolute or personal paths: +bassi/colors.m
+[hygiene] does not add folders outside the repository: +bassi/colors.m
+[hygiene] no absolute or personal paths: +bassi/connected.m
+[hygiene] does not add folders outside the repository: +bassi/connected.m
+[hygiene] no absolute or personal paths: +bassi/datafile.m
+[hygiene] does not add folders outside the repository: +bassi/datafile.m
+[hygiene] no absolute or personal paths: +bassi/errline.m
+[hygiene] does not add folders outside the repository: +bassi/errline.m
+[hygiene] no absolute or personal paths: +bassi/find_row.m
+[hygiene] does not add folders outside the repository: +bassi/find_row.m
+[hygiene] no absolute or personal paths: +bassi/get_stats.m
+[hygiene] does not add folders outside the repository: +bassi/get_stats.m
+[hygiene] no absolute or personal paths: +bassi/group_lme.m
+[hygiene] does not add folders outside the repository: +bassi/group_lme.m
+[hygiene] no absolute or personal paths: +bassi/holm.m
+[hygiene] does not add folders outside the repository: +bassi/holm.m
+[hygiene] no absolute or personal paths: +bassi/is.m
+[hygiene] does not add folders outside the repository: +bassi/is.m
+[hygiene] no absolute or personal paths: +bassi/lme_Cb.m
+[hygiene] does not add folders outside the repository: +bassi/lme_Cb.m
+[hygiene] no absolute or personal paths: +bassi/lme_fit.m
+[hygiene] does not add folders outside the repository: +bassi/lme_fit.m
+[hygiene] no absolute or personal paths: +bassi/lme_negreml.m
+[hygiene] does not add folders outside the repository: +bassi/lme_negreml.m
+[hygiene] no absolute or personal paths: +bassi/lme_test.m
+[hygiene] does not add folders outside the repository: +bassi/lme_test.m
+[hygiene] no absolute or personal paths: +bassi/mean_sem.m
+[hygiene] does not add folders outside the repository: +bassi/mean_sem.m
+[hygiene] no absolute or personal paths: +bassi/new_figure.m
+[hygiene] does not add folders outside the repository: +bassi/new_figure.m
+[hygiene] no absolute or personal paths: +bassi/panel.m
+[hygiene] does not add folders outside the repository: +bassi/panel.m
+[hygiene] no absolute or personal paths: +bassi/perm_signflip.m
+[hygiene] does not add folders outside the repository: +bassi/perm_signflip.m
+[hygiene] no absolute or personal paths: +bassi/pie_chart.m
+[hygiene] does not add folders outside the repository: +bassi/pie_chart.m
+[hygiene] no absolute or personal paths: +bassi/placeholder.m
+[hygiene] does not add folders outside the repository: +bassi/placeholder.m
+[hygiene] no absolute or personal paths: +bassi/private_parts.m
+[hygiene] does not add folders outside the repository: +bassi/private_parts.m
+[hygiene] no absolute or personal paths: +bassi/read_csv.m
+[hygiene] does not add folders outside the repository: +bassi/read_csv.m
+[hygiene] no absolute or personal paths: +bassi/root.m
+[hygiene] does not add folders outside the repository: +bassi/root.m
+[hygiene] no absolute or personal paths: +bassi/rotate_xlabels.m
+[hygiene] does not add folders outside the repository: +bassi/rotate_xlabels.m
+[hygiene] no absolute or personal paths: +bassi/save_figure.m
+[hygiene] does not add folders outside the repository: +bassi/save_figure.m
+[hygiene] no absolute or personal paths: +bassi/session_means.m
+[hygiene] does not add folders outside the repository: +bassi/session_means.m
+[hygiene] no absolute or personal paths: +bassi/shaded.m
+[hygiene] does not add folders outside the repository: +bassi/shaded.m
+[hygiene] no absolute or personal paths: +bassi/sig_bar.m
+[hygiene] does not add folders outside the repository: +bassi/sig_bar.m
+[hygiene] no absolute or personal paths: +bassi/star_label.m
+[hygiene] does not add folders outside the repository: +bassi/star_label.m
+[hygiene] no absolute or personal paths: +bassi/stars.m
+[hygiene] does not add folders outside the repository: +bassi/stars.m
+[hygiene] no absolute or personal paths: +bassi/style.m
+[hygiene] does not add folders outside the repository: +bassi/style.m
+[hygiene] no absolute or personal paths: +bassi/subset.m
+[hygiene] does not add folders outside the repository: +bassi/subset.m
+[hygiene] no absolute or personal paths: +bassi/trial_lme.m
+[hygiene] does not add folders outside the repository: +bassi/trial_lme.m
+[hygiene] no absolute or personal paths: +bassi/ustable.m
+[hygiene] does not add folders outside the repository: +bassi/ustable.m
+[hygiene] no absolute or personal paths: +bassi/violin.m
+[hygiene] does not add folders outside the repository: +bassi/violin.m
+[hygiene] no absolute or personal paths: +bassi/viridis.m
+[hygiene] does not add folders outside the repository: +bassi/viridis.m
+[hygiene] no absolute or personal paths: +bassi/zmat.m
+[hygiene] does not add folders outside the repository: +bassi/zmat.m
+[hygiene] no absolute or personal paths: compare_with_reference.m
+[hygiene] does not add folders outside the repository: compare_with_reference.m
+[hygiene] no absolute or personal paths: figures/extended_data.m
+[hygiene] does not add folders outside the repository: figures/extended_data.m
+[hygiene] no absolute or personal paths: figures/fig1.m
+[hygiene] does not add folders outside the repository: figures/fig1.m
+[hygiene] no absolute or personal paths: figures/fig2.m
+[hygiene] does not add folders outside the repository: figures/fig2.m
+[hygiene] no absolute or personal paths: figures/fig3.m
+[hygiene] does not add folders outside the repository: figures/fig3.m
+[hygiene] no absolute or personal paths: make_all_figures.m
+[hygiene] does not add folders outside the repository: make_all_figures.m
+[hygiene] no absolute or personal paths: make_statistics_tables.m
+[hygiene] does not add folders outside the repository: make_statistics_tables.m
+[hygiene] no absolute or personal paths: setup.m
+[hygiene] does not add folders outside the repository: setup.m
+[hygiene] no absolute or personal paths: stats/joint_model/joint_celltype_group_stats.m
+[hygiene] does not add folders outside the repository: stats/joint_model/joint_celltype_group_stats.m
+[hygiene] no absolute or personal paths: stats/joint_model/run_joint_model.m
+[hygiene] does not add folders outside the repository: stats/joint_model/run_joint_model.m
+[hygiene] no absolute or personal paths: stats/stats_ed.m
+[hygiene] does not add folders outside the repository: stats/stats_ed.m
+[hygiene] no absolute or personal paths: stats/stats_fig1.m
+[hygiene] does not add folders outside the repository: stats/stats_fig1.m
+[hygiene] no absolute or personal paths: stats/stats_fig2.m
+[hygiene] does not add folders outside the repository: stats/stats_fig2.m
+[hygiene] no absolute or personal paths: stats/stats_fig3.m
+[hygiene] does not add folders outside the repository: stats/stats_fig3.m
+[hygiene] every bassi.* function called exists in +bassi
+[hygiene] every data file is read by some script
+[hygiene] every data file named in the code exists
+[hygiene] README panel table names every data file
+[hygiene] no stray files (_to_delete, .asv, .DS_Store, .pyc)
+
