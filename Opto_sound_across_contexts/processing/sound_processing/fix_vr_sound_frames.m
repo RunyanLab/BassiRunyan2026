@@ -88,7 +88,12 @@ for i = 1:length(valid_imaging_idx)
             warning('Imaging trial %d spans multiple VR trial_nums', tr);
         end
 
-        new_trial_num(sound_idx) = imaging_to_newtrial(tr);
+        % [fix 2026-12-16, Caroline/Claude] trial_num = the trial's index in imaging, as before commit
+        % b635cb9 (Sep 25, 2026). That commit numbered trials by position among aligned trials only
+        % (imaging_to_newtrial), but the callers read imaging(trial_num) (define_trial_info_sounds:
+        % left/right side for the 'separate' modulation index; spinning detection in the corridor
+        % pooling), so every lookup after the first unaligned trial read the wrong trial.
+        new_trial_num(sound_idx) = tr;
     end
 end
 

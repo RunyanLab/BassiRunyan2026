@@ -79,8 +79,8 @@ vr_sound_frames_updated = fix_vr_sound_frames(vr_sound_frames, imaging, alignmen
     %passive stim is sound 1, ctrl is sound 2! for pool activity sound
     %here I am using stim as sound+noise trial and ctrl as sound alone
 %     [allcells,allcells_nogap,alignment_frames] = optoalign_function(passive.sound_onsets_all{1,m}(passive.loc_trial{m,1})', passive.sound_onsets_all{1,m}(passive.loc_trial{m,2})', passive.alignment_frames_all,dff,deconv, before_after_frames(1),before_after_frames(2));
-    white_noise_trials = [passive.loc_trial{3}',passive.loc_trial{4}'];
-    sound_trials = [passive.loc_trial{1}',passive.loc_trial{2}'];
+    white_noise_trials = sort([passive.loc_trial{3}',passive.loc_trial{4}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
+    sound_trials = sort([passive.loc_trial{1}',passive.loc_trial{2}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
     [allcells,allcells_nogap,alignment_frames,valid_trials] = optoalign_function(white_noise_trials, sound_trials, [passive.alignment_frames_all(:,1),passive.alignment_frames_all(:,1)],dff,deconv, before_after_frames(1),before_after_frames(2),[0,0]);
     [stim_matrix, ctrl_matrix,z_stim_matrix, z_ctrl_matrix] = make_tr_cel_time(allcells,1); %1 is dff
 
@@ -112,8 +112,8 @@ vr_sound_frames_updated = fix_vr_sound_frames(vr_sound_frames, imaging, alignmen
     passive.all_trial_info(dataset).sound_only = trial_info_sound_only;
 
     %active! stim is sound 1, ctrl is sound 2!
-    white_noise_trials = [active.loc_trial{3}',active.loc_trial{4}'];
-    sound_trials = [active.loc_trial{1}',active.loc_trial{2}'];
+    white_noise_trials = sort([active.loc_trial{3}',active.loc_trial{4}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
+    sound_trials = sort([active.loc_trial{1}',active.loc_trial{2}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
     [allcells,allcells_nogap,alignment_frames,valid_trials] = optoalign_function(white_noise_trials, sound_trials, [active.alignment_frames_all(:,1),active.alignment_frames_all(:,1)],dff,deconv, before_after_frames(1),before_after_frames(2),[0,0]);
     [stim_matrix, ctrl_matrix,z_stim_matrix, z_ctrl_matrix] = make_tr_cel_time(allcells,1); %1 is dff
 

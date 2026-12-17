@@ -1,5 +1,5 @@
-﻿Figure,Panel,Measure,Comparison,Test / model,Unit of observation,n (observations),Sessions,Mice,Mean ± s.e.m. (unless stated),Estimate,SE,df (Satterthwaite),t,p,p (Holm),Holm family size,Significance (Holm),Permutation p,Permutation p (Holm),Permutation significance,As shown in the paper,Note
-Fig. 4 (text),—,"Active |photostim MI|, segregated vs overlapping context/photostim targets",Excitatory,as reported (network simulations),,,,,,,,,,0.0002,,,,,,,,
-Fig. 4 (text),—,"Active |photostim MI|, segregated vs overlapping context/photostim targets",Inhibitory,as reported (network simulations),,,,,,,,,,0.003,,,,,,,,
-ED Fig. 10,b,"|Sound MI|, overlapping vs segregated model","E and I, Active and Passive",as reported (network simulations),,,,,p > 0.1 for all four,,,,,,,,,,,,,
-ED Fig. 10,c,"|Photostim MI|, overlapping vs segregated model","Passive, E and I",as reported (network simulations),,,,,p > 0.1,,,,,,,,,,,,,
+﻿Figure,Panel,Measure,Comparison,Test / model,Unit of observation,n (observations),Sessions,Mice,Mean ± s.e.m. (unless stated),Estimate,SE,df (Satterthwaite),t,p,p (Holm),Holm family size,Significance (Holm),Permutation p,Permutation p (Holm),Permutation significance,"p, group-specific variances","p (Holm), group-specific variances","Significance (Holm), group-specific variances","LRT p, shared vs group-specific residual variances",As shown in the paper,Note
+Fig. 4 (text),—,"Active |photostim MI|, segregated vs overlapping context/photostim targets",Excitatory,as reported (network simulations),,,,,,,,,,0.0002,,,,,,,,,,,,
+Fig. 4 (text),—,"Active |photostim MI|, segregated vs overlapping context/photostim targets",Inhibitory,as reported (network simulations),,,,,,,,,,0.003,,,,,,,,,,,,
+ED Fig. 10,b,"|Sound MI|, overlapping vs segregated model","E and I, Active and Passive",as reported (network simulations),,,,,p > 0.1 for all four,,,,,,,,,,,,,,,,,
+ED Fig. 10,c,"|Photostim MI|, overlapping vs segregated model","Passive, E and I",as reported (network simulations),,,,,p > 0.1,,,,,,,,,,,,,,,,,

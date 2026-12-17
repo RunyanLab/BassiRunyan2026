@@ -57,8 +57,8 @@ for dataset = 1:length(mouse_date)
     %passive stim is sound 1, ctrl is sound 2! for pool activity sound
     %here I am using stim as sound+noise trial and ctrl as sound alone
 %     [allcells,allcells_nogap,alignment_frames] = optoalign_function(passive.sound_onsets_all{1,m}(passive.loc_trial{m,1})', passive.sound_onsets_all{1,m}(passive.loc_trial{m,2})', passive.alignment_frames_all,dff,deconv, before_after_frames(1),before_after_frames(2));
-    white_noise_trials = [passive.loc_trial{3}',passive.loc_trial{4}'];
-    sound_trials = [passive.loc_trial{1}',passive.loc_trial{2}'];
+    white_noise_trials = sort([passive.loc_trial{3}',passive.loc_trial{4}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
+    sound_trials = sort([passive.loc_trial{1}',passive.loc_trial{2}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
     [allcells,allcells_nogap,alignment_frames,valid_trials] = optoalign_function(white_noise_trials, sound_trials, [passive.alignment_frames_all(:,1),passive.alignment_frames_all(:,1)],dff,deconv, before_after_frames(1),before_after_frames(2),[0,0]);
     [stim_matrix, ctrl_matrix,z_stim_matrix, z_ctrl_matrix] = make_tr_cel_time(allcells,1); %1 is dff
 
@@ -90,8 +90,8 @@ for dataset = 1:length(mouse_date)
     passive.all_trial_info(dataset).sound_only = trial_info_sound_only;
 
     %active! stim is sound 1, ctrl is sound 2!
-    white_noise_trials = [active.loc_trial{3}',active.loc_trial{4}'];
-    sound_trials = [active.loc_trial{1}',active.loc_trial{2}'];
+    white_noise_trials = sort([active.loc_trial{3}',active.loc_trial{4}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
+    sound_trials = sort([active.loc_trial{1}',active.loc_trial{2}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
     [allcells,allcells_nogap,alignment_frames,valid_trials] = optoalign_function(white_noise_trials, sound_trials, [active.alignment_frames_all(:,1),active.alignment_frames_all(:,1)],dff,deconv, before_after_frames(1),before_after_frames(2),[0,0]);
     [stim_matrix, ctrl_matrix,z_stim_matrix, z_ctrl_matrix] = make_tr_cel_time(allcells,1); %1 is dff
 
@@ -175,6 +175,12 @@ for dataset = 1:length(mouse_date)
 
     % add corridor stuff  (as a fourth context)
     passive_corridor_imaging = load(strcat(num2str(ss),'/Connie/ProcessedData/',num2str(mm),'/passive_corridor/imaging.mat')).imaging; %to get trials that actually have VR
+    % [fix 2026-12-16] Earlier runs of this function blanked good_trial of "spinning" trials in the saved
+    % passive_corridor/imaging.mat and re-saved imaging_og.mat each time (5 runs), with trials picked by the
+    % wrong numbering. Restore: a trial is aligned iff it has frame_id (as the VR imaging builder defines it).
+    restore = find(cellfun(@isempty,{passive_corridor_imaging.good_trial}) & ~cellfun(@isempty,{passive_corridor_imaging.frame_id}));
+    [passive_corridor_imaging(restore).good_trial] = deal(1);
+    passive_corridor.restored_trials{dataset} = restore;
     passive_corridor_frames = load(strcat(num2str(ss),'/Connie/ProcessedData/',num2str(mm),'/passive_corridor/passive_corridor_sound_frames.mat')).passive_corridor_sound_frames;
     passive_corridor_frames_updated = fix_vr_sound_frames(passive_corridor_frames, passive_corridor_imaging, alignment_info,'dir_string','passive_01');
 
@@ -207,19 +213,17 @@ for dataset = 1:length(mouse_date)
     % Convert indices back to the original passive_corridor_frames
     valid_idx = find(keep_trials);
     passive_corridor.trials_first_repeat = valid_idx(idx_first);
-    passive_corridor.loc_trial = find_trial_conditions(passive_corridor_frames.condition,'first_repeat',passive_corridor.trials_first_repeat);
-    %save spinning trials
-    save(strcat(num2str(ss),'/Connie/ProcessedData/',num2str(mm),'/passive_corridor/spinning_trial_nums.mat'), 'spinning_trial_nums');
-    imaging = passive_corridor_imaging;
-    save(strcat(num2str(ss),'/Connie/ProcessedData/',num2str(mm),'/passive_corridor/imaging_og.mat'), 'imaging','-v7.3');
-    idx = good_imaging_trials(spinning_trial_nums);
-    [passive_corridor_imaging(idx).good_trial] = deal([]);
-    imaging = passive_corridor_imaging;
-    save(strcat(num2str(ss),'/Connie/ProcessedData/',num2str(mm),'/passive_corridor/imaging.mat'), 'imaging','-v7.3');
+    % [fix 2026-12-16] conditions from the UPDATED sound list (trials_first_repeat indexes its rows; the original
+    % list has extra rows for sounds outside aligned trials, so its conditions were attached to the wrong sounds)
+    passive_corridor.loc_trial = find_trial_conditions(passive_corridor_frames_updated.condition,'first_repeat',passive_corridor.trials_first_repeat);
+    % [fix 2026-12-16] spinning trials are kept in memory only (imaging indices, with the fixed numbering).
+    % This function no longer writes spinning_trial_nums.mat, imaging_og.mat or a blanked imaging.mat into the
+    % processed folder: re-saving them on every run compounded the exclusions.
+    passive_corridor.spinning_trial_nums{dataset} = spinning_trial_nums;
 
 
-    white_noise_trials = [passive_corridor.loc_trial{3}',passive_corridor.loc_trial{4}'];
-    sound_trials = [passive_corridor.loc_trial{1}',passive_corridor.loc_trial{2}'];
+    white_noise_trials = sort([passive_corridor.loc_trial{3}',passive_corridor.loc_trial{4}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
+    sound_trials = sort([passive_corridor.loc_trial{1}',passive_corridor.loc_trial{2}']);  % [fix 2026-12-17] sorted, so dF/F rows follow the same (chronological) order as the condition labels from define_trial_info_sounds(..., intersect(...)) and the velocity rows; unsorted [left, right] stacking paired rows with other trials' labels
     [allcells,allcells_nogap,alignment_frames,valid_trials] = optoalign_function(white_noise_trials, sound_trials, [passive_corridor.alignment_frames_all(:,1),passive_corridor.alignment_frames_all(:,1)],dff,deconv, before_after_frames(1),before_after_frames(2),[0,0]);
     [stim_matrix, ctrl_matrix,z_stim_matrix, z_ctrl_matrix] = make_tr_cel_time(allcells,1); %1 is dff
 

@@ -1,0 +1,10 @@
+dandi==0.76.6
+h5py==3.16.0
+hdmf==6.2.0
+neuroconv==0.10.2
+numpy==2.2.6
+nwbinspector==0.7.2
+pandas==2.3.3
+pyabf==2.3.8
+pynwb==4.2.0
+scipy==1.15.3

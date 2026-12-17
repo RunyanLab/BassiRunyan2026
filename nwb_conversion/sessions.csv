@@ -1,0 +1,61 @@
+subject_id,session_date,cohorts,rig,server,depth_um,protocol,notes
+HA12-00,2023-03-17,opto_control,Investigator,Runyan5,179.0,"stimx3 for each/ ctrl x4 total (alternating ambient amber LED 0,2,4,6)",
+HA12-00,2023-03-23,opto_control,Investigator,Runyan5,220.0,"stimx4/ctrlx2  (0,3,6 levels)- diffuser",
+HA12-00,2023-04-11,opto_control,Investigator,Runyan5,228.0,stimx5/ctrlx5; stim_outside x5,
+HA13-1L,2023-03-17,opto_control,Investigator,Runyan5,160.0,"stim/ctrl x 20 (tseries #1-10 LED = 6,tseries #11-19 LED = 4,tseries #20 LED = 2)FORGOT TO RECORD WAVESURFER LED FOR THE FIRST 19 TSERIES",
+HA13-1L,2023-03-23,opto_control,Investigator,Runyan5,181.0,"stimx4/ctrlx2  (0,3,6 levels)- diffuser",
+HA13-1L,2023-04-11,opto_control,Investigator,Runyan5,206.0,stimx4/ctrlx4 ; stim_outside x5,
+HA10-1L,2023-03-31,main,Investigator,Runyan5,207.0,"79%accuracy; VR-2loc_wstim x 9 (9000x8,7000x1), passive_wstim x2 (15000), spont_stim x 9/10 - lost water by the 6th one had to readjust and restart the session",feeling unsure about some of the outlier cells for this fov
+HA10-1L,2023-04-10,main,Investigator,Runyan5,155.0,"83%accuracy; VR-2loc_wstim x 11 (9000, last one 7000), passive_wstim x2 (15000) ; spont_stim x 9",
+HA10-1L,2023-04-12,main,Investigator,Runyan5,151.0,"70%accuracy; VR-2loc_wstim x 11 (9000, last one 7000), passive_wstim x2 (15000) ; spont_stim x 9 - started out doing poorly being biased- got better",s2p registration issues after ~100k registration looks funny-trying smooth_sigma = 1 and two_step_registration WORKED!!!//- tried 100 nim_init instead of 300 and two_step_registration--DID NOT WORK// 
+HA10-1L,2023-04-17,main,Investigator,Runyan5,176.0,"76%accuracy; VR-2loc_wstim x 10 (9000), passive_wstim x3 (15000) ; spont_stim x 6",
+HA11-1R,2023-04-07,main,Investigator,Runyan5,168.0,"79%accuracy; VR-2loc_wstim x 9 (9000), passive_wstim x2 (15000); spont stim x5; stim outside x4",
+HA11-1R,2023-04-13,main,Investigator,Runyan5,177.0,"69%accuracy; VR-2loc_wstim x 9 (9000), passive_wstim x2 (15000); spont stim x4; started out well but did poorly towards the end-slow drift to the left ",
+HA11-1R,2023-05-01,main,Investigator,Runyan5,148.0,"70%accuracy; VR-2loc_wstim x 10 (9000), passive_wstim x2 (15000); spont_stim x4 ",
+HA11-1R,2023-05-02,main,Investigator,Runyan5,197.0,"78%accuracy; VR-2loc_wstim x 10 (9000), passive_wstim x2 (15000); spont_stim x9/8",one corrupted frame 3813 (in last file replaced with copy of 3814)
+HA11-1R,2023-05-05,main,Investigator,Runyan5,178.0,"78%accuracy; VR-2loc_wstim x 10 (9000), passive_wstim x2 (15000); spont_stim x10/9",
+HA2-1L,2023-04-12,main,Investigator,Runyan5,157.0,89% VR_2loc w stim x 8(9000); passive x3; spont_stim x5;ctrlx4 -more medial,"unsure of: 178, 189,102, 20,210 bc they have activity that resembles a more inhibitory cell but checked some and dont seem to align with wavelength channels// 86"
+HA2-1L,2023-04-28,main,Investigator,Runyan5,168.0,79% VR_2loc w stim x 10(9000); passive x2; spont_stim x3;,
+HA2-1L,2023-05-01,main,Investigator,Runyan5,186.0,72% VR_2loc w stim x 10(9000); passive x2; spont_stim x3;,
+HA2-1L,2023-05-05,main,Investigator,Runyan5,160.0,74% VR_2loc w stim x 10(9000); passive x2; spont_stim x7 ctrl x6;,last 4 bad_Frames were bad bc lost water
+HE1-00,2023-05-30,main;opto_control,Investigator,Runyan5,194.0,74% VR_2loc w stim x 8(9000) - spinning at the end; passive x4 (first 2 had lick spout out); spont_stim x6 - 300 nat sounds arm fac 4!- not as nice as 5/30 also fewer red cells?,"exclude later trials - taking long time to do them ex file six has one long trial, file 7 has 2, maybe exclude trials in file 8!"
+HE1-00,2023-05-31,opto_control,Investigator,Runyan5,157.0,93% VR_2loc w stim x 10(9000) -medial; passive x2; spont_stim x8 - 300 nat sounds arm fac 4!,
+HA1-00,2023-06-27,main,Investigator,Runyan5,168.0,68.5% VR_2loc w stim x 10(9000); passive x2; stim x9/ctrlx8,"manually changed shift to [6,19]"
+HA1-00,2023-06-29,main,Investigator,Runyan5,156.0,75% VR_2loc w stim x 10(10000); passive x2; stim x10/ctrlx9,
+HA1-00,2023-07-07,main,Investigator,Runyan4,223.0,75% VR_2loc w stim x 9(10000); passive x2; stim x6/ctrlx7,uncertain cell 2 is not a red cell to start with! (when looking at all silhouettes this one does not need to be removed because it is not a red cell)
+HA1-00,2023-08-25,main,Investigator,Runyan4,185.0,75% VR_2loc w stim x 7(12000) -passive x2; stim x10/ctrlx9,forgot to save sound.detection info from virmen
+HA1-00,2023-08-28,main,Investigator,Runyan4,177.0,65% VR_2loc w stim x 7(12000) -passive x2; stim x10/ctrlx9,
+HE4-1L1R,2023-08-14,main,Investigator,Runyan4,185.0,"69.3% VR_2loc w stim x 8(12000x7, 9000x1)- passive x2; spont_stim x6;ctrlx5- nice FOV but got dim esp during spont stim-- more medial!",
+HE4-1L1R,2023-08-21,main,Investigator,Runyan4,155.0,"84% VR_2loc w stim x 8(12000x7, 9000x1)- passive x2; spont_stim x10;ctrlx9- zmotion w grooming",
+HE4-1L1R,2023-08-24,main,Investigator,Runyan4,146.0,84% VR_2loc w stim x 7(12000x7)- passive x2; spont_stim x10;ctrlx9 - data over run 4 and 6,bit uncertain about one outlier
+HE4-1L1R,2023-08-28,main,Investigator,Runyan4,170.0,"85% VR_2loc w stim x 8(12000x7, 10000 last one)- not doing well on last tseries!, passive x2; spont_stim x7;ctrlx6 - lost water before spont - got dim over time",cell 10 is tdtom
+HE4-1L1R,2023-09-04,main,Investigator,Runyan4,187.0,"88% VR_2loc w stim x 7(12000x6,15000x1)- passive x2; spont_stim x7;ctrlx6 - GOT DIM!",
+HE4-1L1R,2023-09-11,main,Investigator,Runyan4,145.0,84% VR_2loc w stim x 7(12000x7)- passive x2; spont_stim x11;ctrlx10 - data over run 4 and 6,
+KN8-3L,2026-06-15,reviewer:sam_100ms,2P+1,Runyan4.0,180.0,"62% VR_white_noise x 8 sAM 100ms, passive x 3",
+KN8-3L,2026-06-16,reviewer:sam_100ms,2P+1,Runyan4.0,160.0,"60% VR_white_noise x 8 sAM 100ms, passive x 3",
+KN8-3L,2026-07-28,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,200.0,"74.9% VR white noise x 8 sweep 1000ms (up/down x4 total),passive corridor x 2 spinning a tiny bit, passive x 3",
+KN8-3L,2026-07-29,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,220.0,"66.4% VR white noise x 8 sweep 1000ms (up/down x4 total),passive corridor x 2 spinning a tiny bit, passive x 3",
+KN8-3L,2026-08-03,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,239.0,"65% VR white noise x 8 sweep 1000ms (up/down x4 total),passive corridor x 3 white background black dots (no session files only temp!), passive x 3",
+KN8-3L,2026-08-05,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,200.0,"79% VR white noise x 8 sweep 1000ms (up/down x4 total),passive corridor x 3 white background black dots, passive x 3",
+KN8-3L,2026-08-07,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,250?,"65% VR white noise x 8 sweep 1000ms (up/down x4 total),passive corridor x 3 white background black dots, passive x 3",
+KW2-1L,2026-08-03,reviewer:fm_sweep_1000ms;passive_corridor,Investigator,Alex Data,200.0,"83 % VR white noise x 8 sweep 1000ms up down, passive corridor x1 (spinning), passive x 3",
+KW2-1L,2026-08-04,reviewer:fm_sweep_1000ms;passive_corridor,Investigator,Alex Data,215?,"87 % VR white noise x 8 sweep 1000ms up down, passive corridor x3 (spinning) white background black dots, passive x 3",
+KW2-1L,2026-08-05,reviewer:fm_sweep_1000ms;passive_corridor,Investigator,Alex Data,230.0,"80 % VR white noise x 8 sweep 1000ms up down, passive corridor x3 (spinning a little) white background black dots, passive x 3 -- ISSUES WITH ALIGNMENT (check last few tseries to see if they are too different from the rest)...",
+KW2-1L,2026-08-07,reviewer:fm_sweep_1000ms;passive_corridor,Investigator,Alex Data,230?,"75 % VR white noise x 8 sweep 1000ms up down, passive corridor x3 (spinning a lot) white background black dots, passive x 2 (last tseries is short - not good so total 120k frames)",
+LD1-00,2026-08-24,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,230.0,"84 % VR white noise x 6 sweep 1000ms up down, passive corridor x2 (not running forward as much) white background black dots, passive x 3",
+LD1-00,2026-09-07,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,190.0,"87 % VR white noise x 8 sweep 1000ms up down, passive x 3// ~90 neurons // (added red cells manually, 36pv,6som)",
+LD1-00,2026-09-08,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,,"71 % VR white noise x 8 sweep 1000ms up down, passive x 3",
+LD1-00,2026-09-09,reviewer:fm_sweep_1000ms,2P+1,,,NOT FOUND IN INVENTORY,
+LD1-00,2026-09-10,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,,"68% VR white noise x 7 sweep 1000ms up down, passive x 3",
+LD1-00,2026-09-16,reviewer:sam_100ms,2P+1,Runyan4.0,,"68% VR white noise x 4 sAM 100ms (shutter was closed), passive x 3",
+LD1-00,2026-09-17,reviewer:sam_100ms,2P+1,Runyan4.0,,"76% VR white noise x 8 sAM 100ms, passive x 3",
+LD2-1L,2026-08-24,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,224.0,"71 % VR white noise x 8 sweep 1000ms up down, passive corridor x3 (spinning a lot) white background black dots, passive x 3",
+LD2-1L,2026-08-26,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,257.0,"71 % VR white noise x 8 sweep 1000ms up down, passive corridor x2 (spinning a lot) white background black dots, passive x 3",
+LD2-1L,2026-08-31,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,257.0,"78% VR white noise x 8 sweep 1000ms up down, passive_corridor x 3 (spinning a tiny bit), passive x3",
+LD5-00,2026-08-25,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,250.0,"70% VR white noise x 7 sweep 1000ms up down (switches bias sometimes), passive corridor x3 (spinning) white background black dots, passive x 3",
+LD5-00,2026-08-26,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,250.0,"66% VR white noise x 8 sweep 1000ms up down (switches bias sometimes), passive corridor x3 (run well) white background black dots, passive x 3",
+LD5-00,2026-08-27,reviewer:fm_sweep_1000ms;passive_corridor,2P+1,Runyan4.0,196.0,"65% VR white noise x 8 sweep 1000ms up down (switches bias sometimes), passive corridor x3 (run well) white background black dots, passive x 3",
+LD5-00,2026-09-07,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,237.0,"68% VR white noise x 7 sweep 1000ms up down, passive x3// few neurons",
+LD5-00,2026-09-10,reviewer:fm_sweep_1000ms,2P+1,Runyan4.0,180.0,"75% VR white noise x 8 sweep 1000ms up down, passive x3",
+LD5-00,2026-09-16,reviewer:sam_100ms,2P+1,Runyan4.0,240.0,"65% VR white noise x 7 sAM 100ms, passive x3",
+LD5-00,2026-09-17,reviewer:sam_100ms,2P+1,Runyan4.0,200.0,"65% VR white noise x 5 (2 extra but bellow 65% accuracy ended with 59%) sAM 100ms, passive x3",
