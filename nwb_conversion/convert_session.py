@@ -45,7 +45,8 @@ detected by a VR folder without context_info.mat:
     (session-wide ids, e.g. KN8-3L 2026-08-03's corridor without ViRMEn files) is detected and has no movement.
   - Conditions: 1/2 relevant sound alone (left/right), 3/4 with the irrelevant sound added, 5 irrelevant alone
     (passive). sound_presentations gets sound_type and trial_index_in_context; trials get excluded_as_spinning
-    (corridor trials cleared from passive_corridor/imaging.mat; imaging_og.mat keeps them).
+    (from corridor_spinning_trials.csv in --metadata-dir, the fixed analysis's list; fixed 2026-12-18 -- the saved
+    imaging.mat / imaging_og.mat had good_trial blanked repeatedly by a pipeline bug, so corridor good_trial is restored).
   - No LED events: the file has no ogen part (name ..._behavior+ophys.nwb).
   - --sync-dir: Clampex ABFs (KW-2-1L) hold one externally triggered sweep per T-series; each sweep's start is
     read from the ABF synch array. Gap-free WaveSurfer files (mode 3) are unaffected.
@@ -733,11 +734,23 @@ def main():
     trials = []
     ctx_files = {c: [i for i in sorted(file_ctx) if file_ctx[i] == c] for c in set(file_ctx.values())}
     trial_srcs = [("active", "VR", "imaging.mat"), ("passive", "passive", "imaging.mat")]
-    corr_kept = {}
+    corr_spin, corr_analysed = set(), False
     if has_corr:
-        # the pipeline blanks good_trial of spinning trials in passive_corridor/imaging.mat; imaging_og.mat keeps them
-        fin = np.atleast_1d(lm(os.path.join(P, "passive_corridor", "imaging.mat"), "imaging"))
-        corr_kept = {k + 1: np.size(t_.good_trial) > 0 for k, t_ in enumerate(fin)}
+        # [fix 2026-12-18] Spinning trials come from the fixed corridor analysis: corridor_spinning_trials.csv in
+        # --metadata-dir (written by helpers/reviewer/fix_corridor_spinning.py from
+        # corridor_spinning_and_restored_trials.mat). The saved passive_corridor/imaging.mat and imaging_og.mat had
+        # good_trial blanked repeatedly by a pipeline bug (wrong trials), so they are not used for this, and
+        # good_trial of corridor trials with frames is restored, as the fixed analysis does.
+        sp_ = os.path.join(A.metadata_dir, "corridor_spinning_trials.csv")
+        if os.path.exists(sp_):
+            with open(sp_) as f_:
+                for r_ in csv.DictReader(f_):
+                    if norm(r_["subject_id"]) == norm(A.subject) and r_["session_date"] == A.date:
+                        corr_analysed = True
+                        if r_["spinning_trial_index_in_context"]:
+                            corr_spin.add(int(r_["spinning_trial_index_in_context"]))
+        print(f"  passive_corridor: {'in' if corr_analysed else 'NOT in'} the corridor analysis; "
+              f"{len(corr_spin)} spinning trial(s)")
         og_f = "imaging_og.mat" if os.path.exists(os.path.join(P, "passive_corridor", "imaging_og.mat")) else "imaging.mat"
         trial_srcs.append(("passive_corridor", "passive_corridor", og_f))
     for ctx, folder, fname in trial_srcs:
@@ -796,7 +809,7 @@ def main():
                 x = x[np.isfinite(x)]
                 return ft(int(np.min(x)) + base) if len(x) else np.nan
             info = tr.virmen_trial_info
-            extra_ = (dict(excluded_as_spinning=bool(ctx == "passive_corridor" and not corr_kept.get(k + 1, True)))
+            extra_ = (dict(excluded_as_spinning=bool(ctx == "passive_corridor" and (k + 1) in corr_spin))
                       if REVIEWER else dict(is_stim_trial=bool(info.is_stim_trial)))
             trials.append(dict(start_time=ft(g[0]), stop_time=ft(g[-1]) + 1 / fr, context=ctx,
                                trial_index_in_context=k + 1,
@@ -805,7 +818,8 @@ def main():
                                condition=int(info.condition), **extra_,
                                correct=int(info.correct) if ctx == "active" else -1,
                                left_turn=int(info.left_turn) if ctx == "active" else -1,
-                               good_trial=bool(np.size(tr.good_trial) and int(tr.good_trial) == 1),
+                               good_trial=bool(np.size(tr.good_trial) and int(tr.good_trial) == 1)
+                                          or (ctx == "passive_corridor" and corr_analysed and np.size(tr.good_trial) == 0),
                                iti_start_time=first("iti"), reward_start_time=first("reward")))
     has_vr = bool(np.isfinite(vr["y_position"]).any())
     pos = Position(name="Position")
@@ -839,11 +853,18 @@ def main():
                  last_frame="last imaging frame of the trial (1-based, concatenated)",
                  condition="sound condition (speaker location; 1 and 2 = left/right)",
                  is_stim_trial="LED photostimulation trial",
-                 excluded_as_spinning="passive_corridor trial removed by the pipeline as a spinning trial "
-                                      "(good_trial cleared in passive_corridor/imaging.mat); False elsewhere",
+                 excluded_as_spinning=(
+                     "passive_corridor trial classified as spinning by the fixed spinning detection of the paper's "
+                     "corridor analysis (pool_activity_sounds_vr_and_passive_corridor.m, fixed 2026-12-16: detect_spinning_trials "
+                     "on trials with sounds, imaging-index numbering); such trials are left out of the corridor analysis. "
+                     "False elsewhere, and False for every trial of a corridor session not in that analysis. "
+                     "(Corrected 2026-12-18: earlier versions of this file took it from a passive_corridor/imaging.mat whose "
+                     "good_trial had been blanked repeatedly by a pipeline bug.)"),
                  correct="1 correct, 0 incorrect (active only; -1 for passive)",
                  left_turn="1 left choice, 0 right (active only; -1 for passive)",
-                 good_trial="trial passed the pipeline's quality check (good_trial)",
+                 good_trial="trial passed the pipeline's quality check (good_trial)" + (
+                     ". passive_corridor trials: True for every trial with imaging frames (good_trial blanked by an earlier "
+                     "pipeline bug restored, as the fixed analysis does; corrected 2026-12-18)" if has_corr else ""),
                  iti_start_time="start of inter-trial interval", reward_start_time="first reward frame (NaN if none)")
     if REVIEWER:
         descs.pop("is_stim_trial")
